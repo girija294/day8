@@ -1,0 +1,131 @@
+use students
+switched to db students
+db.createCollection("school")
+{ ok: 1 }
+db.students.insertMany([
+  { name: "Arun", rollNo: 1, department: "CSE", marks: 85 },
+  { name: "Meena", rollNo: 2, department: "ECE", marks: 78 },
+  { name: "Raj", rollNo: 3, department: "CSE", marks: 92 },
+  { name: "Divya", rollNo: 4, department: "EEE", marks: 88 }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('68a5982d8f45e1d48b110dbb'),
+    '1': ObjectId('68a5982d8f45e1d48b110dbc'),
+    '2': ObjectId('68a5982d8f45e1d48b110dbd'),
+    '3': ObjectId('68a5982d8f45e1d48b110dbe')
+  }
+}
+db.students.find().pretty()
+{
+  _id: ObjectId('68a5982d8f45e1d48b110dbb'),
+  name: 'Arun',
+  rollNo: 1,
+  department: 'CSE',
+  marks: 85
+}
+{
+  _id: ObjectId('68a5982d8f45e1d48b110dbc'),
+  name: 'Meena',
+  rollNo: 2,
+  department: 'ECE',
+  marks: 78
+}
+{
+  _id: ObjectId('68a5982d8f45e1d48b110dbd'),
+  name: 'Raj',
+  rollNo: 3,
+  department: 'CSE',
+  marks: 92
+}
+{
+  _id: ObjectId('68a5982d8f45e1d48b110dbe'),
+  name: 'Divya',
+  rollNo: 4,
+  department: 'EEE',
+  marks: 88
+}
+db.students.find({marks:{$gt:80}}).pretty()
+{
+  _id: ObjectId('68a5982d8f45e1d48b110dbb'),
+  name: 'Arun',
+  rollNo: 1,
+  department: 'CSE',
+  marks: 85
+}
+{
+  _id: ObjectId('68a5982d8f45e1d48b110dbd'),
+  name: 'Raj',
+  rollNo: 3,
+  department: 'CSE',
+  marks: 92
+}
+{
+  _id: ObjectId('68a5982d8f45e1d48b110dbe'),
+  name: 'Divya',
+  rollNo: 4,
+  department: 'EEE',
+  marks: 88
+}
+db.students.updateOne({name:"Arun"},{$set:{department:"IT"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.students.aggregate([
+  { $group: { _id: "$department", avgMarks: { $avg: "$marks" } } }
+])
+{
+  _id: 'CSE',
+  avgMarks: 92
+}
+{
+  _id: 'EEE',
+  avgMarks: 88
+}
+{
+  _id: 'ECE',
+  avgMarks: 78
+}
+{
+  _id: 'IT',
+  avgMarks: 85
+}
+db.students.find.pretty
+exit
+MongoshUnimplementedError: [COMMON-90002] the exit/quit commands are not supported for current platform: Compass
+db.students.find().pretty()
+{
+  _id: ObjectId('68a5982d8f45e1d48b110dbb'),
+  name: 'Arun',
+  rollNo: 1,
+  department: 'IT',
+  marks: 85
+}
+{
+  _id: ObjectId('68a5982d8f45e1d48b110dbc'),
+  name: 'Meena',
+  rollNo: 2,
+  department: 'ECE',
+  marks: 78
+}
+{
+  _id: ObjectId('68a5982d8f45e1d48b110dbd'),
+  name: 'Raj',
+  rollNo: 3,
+  department: 'CSE',
+  marks: 92
+}
+{
+  _id: ObjectId('68a5982d8f45e1d48b110dbe'),
+  name: 'Divya',
+  rollNo: 4,
+  department: 'EEE',
+  marks: 88
+}
+students
+
